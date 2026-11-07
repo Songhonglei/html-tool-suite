@@ -35,7 +35,7 @@ done
 if [[ -f "$PID_FILE" ]]; then
   OLD_PID=$(cat "$PID_FILE" 2>/dev/null || true)
   if [[ -n "$OLD_PID" ]] && kill -0 "$OLD_PID" 2>/dev/null; then
-    echo "⚠️  控制台已在运行（PID $OLD_PID），先停止旧进程..."
+    echo "⚠️  控制台已在运行（PID ${OLD_PID}），先停止旧进程..."
     kill -TERM "$OLD_PID" 2>/dev/null || true
     sleep 2
   fi
