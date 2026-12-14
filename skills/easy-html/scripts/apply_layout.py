@@ -25,6 +25,8 @@ import os
 import re
 import sys
 
+from _files import read_text, write_text
+
 ASSETS = os.path.join(os.path.dirname(__file__), "..", "assets")
 LAYOUT_CSS = os.path.join(ASSETS, "layout_base.css")
 VIZ_CSS = os.path.join(ASSETS, "viz_components.css")
@@ -35,8 +37,7 @@ _BODY_CLOSE_RE = re.compile(r"</body\s*>", re.IGNORECASE)
 
 
 def _read(path):
-    with open(path, encoding="utf-8") as f:
-        return f.read()
+    return read_text(path)
 
 
 def inject_css_head(html, css, mark):
@@ -71,8 +72,7 @@ def main():
     ap.add_argument("--no-chart", action="store_true", help="不注入图表助手 JS")
     args = ap.parse_args()
 
-    with open(args.html, encoding="utf-8", errors="replace") as f:
-        html = f.read()
+    html = read_text(args.html, errors="replace")
 
     done = []
     html, c1 = inject_css_head(html, _read(LAYOUT_CSS), "data-eh-layout")
@@ -87,8 +87,7 @@ def main():
             done.append("图表助手")
 
     out = args.output or args.html
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(html)
+    write_text(out, html)
     if done:
         print(f"✅ 已注入：{' / '.join(done)} → {out}")
     else:

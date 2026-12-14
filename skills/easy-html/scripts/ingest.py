@@ -259,12 +259,13 @@ def ingest_file(path):
     if not os.path.exists(path):
         return _result(False, path, "unknown", [], notes=[f"文件不存在：{path}"])
     ext = os.path.splitext(path)[1].lower()
-    if ext in (".md", ".markdown"):
-        with open(path, encoding="utf-8", errors="replace") as f:
-            return parse_text(f.read(), source=path, kind="markdown")
-    if ext == ".txt":
-        with open(path, encoding="utf-8", errors="replace") as f:
-            return parse_text(f.read(), source=path, kind="text")
+    if ext in (".md", ".markdown", ".txt"):
+        kind = "text" if ext == ".txt" else "markdown"
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                return parse_text(f.read(), source=path, kind=kind)
+        except OSError as exc:
+            return _result(False, path, kind, [], notes=[f"文件读取失败：{exc}"])
     if ext == ".xlsx":
         return parse_xlsx(path)
     if ext == ".docx":

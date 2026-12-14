@@ -1,14 +1,7 @@
 ---
 name: pinme-share
-description: >
-  Upload any local file or directory to PinMe (pinme.eth.limo) and instantly get a short shareable URL
-  (*.pinit.eth.limo). Supports all file types: HTML pages, PDFs, images, audio, video, documents, or
-  entire directories. PinMe uses public IPFS — uploaded content is publicly accessible; do NOT upload
-  internal / private / credential data. AppKey persists to ~/.local/share/pinme-share/appkey.json
-  (XDG-compliant), overridable via PINME_APPKEY env or --set-appkey CLI. Use when the user says
-  "upload this file", "share this HTML", "host this page", "give me a public link", "deploy to pinme",
-  "upload to IPFS", "get a shareable link", "show my upload history", or hands over any file / directory
-  and wants a URL to share.
+description: >-
+  Use when explicitly asked to share files, directories or static sites through PinMe or manage upload history. Uploads are public on IPFS.
 ---
 
 # pinme-share
@@ -22,6 +15,10 @@ Upload any file or directory to [PinMe](https://pinme.eth.limo) (public IPFS) an
 - **Repository**: https://github.com/Songhonglei/html-tool-suite
 
 ---
+
+## Dependencies
+
+Use Python 3, Node.js 16.13+ and the PinMe CLI. The CLI can be installed through npm. Configure the AppKey securely before uploading and confirm the content is intended for public access.
 
 ## ⚠️ Public-data warning — read before first use
 

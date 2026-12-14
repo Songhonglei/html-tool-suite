@@ -1,14 +1,7 @@
 ---
 name: easy-html
-description: >
-  Turn any content — Markdown, plain text, images, tables, Excel (.xlsx), Word (.docx) —
-  into a polished single-page HTML, pick one of 19 built-in themes, set the page Title
-  and FavIcon, then publish it as a live page. When the input is already a well-designed
-  HTML page (or an image with a clear layout), it switches to "layout inheritance" mode:
-  the original layout is kept intact and only the colour theme is swapped, instead of
-  tearing it apart and rebuilding. Use when the user says "turn this into a web page",
-  "make this an HTML page", "convert this doc/table/Excel to HTML", "make it pretty",
-  "把这个转成网页", "做成 HTML 页面", "内容转 HTML".
+description: >-
+  Use when converting text, Markdown, images, tables or Office documents to single-page HTML, or applying a theme while preserving an existing layout.
 ---
 
 # easy-html
@@ -160,6 +153,8 @@ golive publish <html> --name "<页面名>"      # pip install html-golive
 
 ## 脚本清单
 
+HTML 读写共用 `scripts/_files.py`。写入失败时保留原文件，检查输出目录权限和剩余空间后再重试。
+
 | 脚本 | 作用 |
 |------|------|
 | `scripts/ingest.py` | 统一输入解析：xlsx/docx/md/txt/text/stdin → 结构化 JSON；老格式降级提示 |
@@ -184,7 +179,7 @@ golive publish <html> --name "<页面名>"      # pip install html-golive
 | 变量 | 作用 | 默认 |
 |---|---|---|
 | `EASY_HTML_OUT` | 产物输出目录 | `./output/easy-html` |
-| `EASY_HTML_CSS_ENGINE` | 直接指定 `css_style_enhancer.py` 路径 | 未设 |
+| `EASY_HTML_CSS_ENGINE` | 指定外部 html-golive 安装中的 CSS 引擎文件路径 | 未设 |
 | `EASY_HTML_GOLIVE_HOME` | html-golive 源码目录（未 pip 安装时） | 未设 |
 | `window.EH_CHART_CDN` | （页面内 JS）自定义 Chart.js CDN 源列表 | 4 个公网源 |
 
