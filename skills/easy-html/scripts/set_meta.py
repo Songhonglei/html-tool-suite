@@ -21,6 +21,8 @@ import argparse
 import re
 import sys
 
+from _files import read_text, write_text
+
 
 _HEAD_OPEN_RE = re.compile(r"<head[^>]*>", re.IGNORECASE)
 _TITLE_RE = re.compile(r"<title[^>]*>.*?</title>", re.IGNORECASE | re.DOTALL)
@@ -71,8 +73,7 @@ def main():
     if not args.title and not args.favicon:
         ap.error("至少要提供 --title 或 --favicon 之一")
 
-    with open(args.html, encoding="utf-8", errors="replace") as f:
-        html = f.read()
+    html = read_text(args.html, errors="replace")
 
     changed = []
     if args.title:
@@ -91,8 +92,7 @@ def main():
         changed.append("favicon")
 
     out = args.output or args.html
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(html)
+    write_text(out, html)
     print(f"✅ 已更新 {', '.join(changed)} → {out}")
 
 

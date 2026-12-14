@@ -42,6 +42,8 @@ import os
 import re
 import sys
 
+from _files import read_text, write_text
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _engine import load_engine  # noqa: E402
 
@@ -136,7 +138,7 @@ def main():
                     help="只检查源 HTML 是否已用 --eh-* 变量，不写文件")
     args = ap.parse_args()
 
-    html = open(args.html, encoding="utf-8").read()
+    html = read_text(args.html)
 
     # 检查源是否已接入 --eh-* 契约
     used = [eh for eh in ALIAS_MAP if eh in html]
@@ -222,8 +224,7 @@ def main():
         html = override + html
 
     out = args.output or args.html
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(html)
+    write_text(out, html)
     name = enhancer.STYLE_MAP[args.style]
     _log(f"✅ 已继承布局 + 套主题「{name}」({args.style}) → {out}")
     _log(f"   覆盖配色：{', '.join(theme_vars.keys())}")

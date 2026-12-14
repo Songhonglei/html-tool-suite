@@ -20,6 +20,8 @@ import argparse
 import os
 import sys
 
+from _files import read_text, write_text
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _engine import load_engine  # noqa: E402
 
@@ -56,8 +58,7 @@ def main():
         _log(f"❌ 文件不存在：{args.html}")
         sys.exit(1)
 
-    with open(args.html, encoding="utf-8", errors="replace") as f:
-        html = f.read()
+    html = read_text(args.html, errors="replace")
 
     source_label = os.path.basename(args.html)
     enhanced, backup = enhancer.enhance(
@@ -65,8 +66,7 @@ def main():
     )
 
     out = args.output or args.html
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(enhanced)
+    write_text(out, enhanced)
 
     style_name = enhancer.STYLE_MAP[args.style]
     print(f"✅ 已应用样式「{style_name}」({args.style}) → {out}")
